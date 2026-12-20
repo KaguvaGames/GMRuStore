@@ -1,0 +1,10 @@
+{
+  "timeout": 420000,
+  "pre": [],
+  "steps": [
+    {"until": "SHOT 1_shop", "timeout": 240000}, {"shot": "1_shop"},
+    {"until": "SHOT 2_window", "timeout": 60000}, {"shot": "2_window"},
+    {"until": "SHOT 3_bought", "timeout": 60000}, {"shot": "3_bought"},
+    {"until": "RESULT=", "timeout": 120000}, {"shot": "done"}
+  ]
+}

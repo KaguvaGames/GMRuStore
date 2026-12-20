@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMRuStore_functions",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMRuStore_functions",
+  "parent":{"name":"GMRuStore","path":"folders/GMRuStore.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

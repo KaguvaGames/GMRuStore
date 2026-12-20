@@ -1,0 +1,37 @@
+GMRuStore: software of others
+=============================
+
+None of the libraries in 1 to 3 is part of this repository. Gradle downloads them when a game is built, and only for the
+parts that are switched on.
+
+1. RuStore's Android SDKs (pay 11.3.0, review 11.0.0, appupdate 10.6.0, remoteconfig 10.5.3, installreferrer 10.6.3,
+   pushclient 7.6.1, core 10.6.0 and what they need from ru.rustore.sdk)
+   From https://nexus-external.rustore.ru/repository/maven-rustore-exposed
+   Licence: https://www.rustore.ru/help/sdk (read 2026-12-19) puts them under the MIT licence. Its text:
+
+   Copyright 2023-2026 RuStore
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+   persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+   Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. Tracer (ru.ok.tracer): tracer-lite-crash-report 1.4.0 comes with pay, tracer-manifest 1.1.7 with pushclient
+   From Maven Central. NOT MIT: its files name "Tracer's License Agreement", https://apptracer.ru/license/
+   On 2026-12-19 that address showed only Tracer's front page, so its terms are unknown to us. Whoever builds a game with
+   the payments or push part should read them first.
+
+3. AndroidX, Material Components and Kotlin: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+4. ExtensionCore and the generated code (extgen, YoYo Games)
+   The scripts and Java files that extgen writes. See the licence of extgen at github.com/YoYoGames.
+
+"RuStore", "VK", "Android" and the other names belong to their owners. None of them made or endorses GMRuStore.

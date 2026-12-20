@@ -1,0 +1,116 @@
+[gml_api]
+module GMRuStore;
+
+// The thin native layer of GMRuStore: RuStore's public Android SDKs (bom 2026.12.01), Android only.
+// These functions are private. Games call the public ones (rustore_*) in the script GMRuStore_functions, which adds the
+// argument checks, complete answers, the stubs of the other platforms and the pretend store.
+//
+// Callbacks: callback(code : number, sdk_code : string, message : string, data : string), called exactly once per call.
+// code is a RuStoreError of GMRuStore_functions (0 = no error); sdk_code is RuStore's own number or the name of its
+// exception; data is JSON ("" = none). Listeners (on_event) are called any number of times with one JSON text.
+
+// The parts in this build, as JSON: {"payments":true,...}
+[global, bind = typed_gml]
+function __rustore_sdk_modules() : string;
+
+[global, bind = typed_gml]
+function __rustore_sdk_store_installed() : bool;
+
+// The package name of the store that installed this game, "" = unknown
+[global, bind = typed_gml]
+function __rustore_sdk_installer() : string;
+
+// 0 = the RuStore app, 1 = its login screen, 2 = the web page that tells how to install it
+[global, bind = typed_gml]
+function __rustore_sdk_open(target : int32) : unit;
+
+// ---- payments: ru.rustore.sdk:pay
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_available(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_user(callback : func) : unit;
+
+// ids: a JSON array of strings
+[global, bind = typed_gml]
+function __rustore_sdk_pay_products(ids : string, callback : func) : unit;
+
+// params: JSON {product_id, quantity, order_id, developer_payload, app_user_id, app_user_email, mode, dark}
+// mode: 0 one step, 1 two steps when the way of paying can, 2 two steps always
+[global, bind = typed_gml]
+function __rustore_sdk_pay_purchase(params : string, callback : func, on_event : func) : unit;
+
+// The filters are RuStore's own words, "" = all
+[global, bind = typed_gml]
+function __rustore_sdk_pay_purchases(product_type : string, status : string, acknowledgement : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_purchase_info(purchase_id : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_confirm(purchase_id : string, developer_payload : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_cancel(purchase_id : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_acknowledge(purchase_id : string, acknowledged : bool, developer_payload : string, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_pay_old_subscriptions(callback : func) : unit;
+
+// ---- reviews: ru.rustore.sdk:review
+
+[global, bind = typed_gml]
+function __rustore_sdk_review_prepare(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_review_show(callback : func) : unit;
+
+// ---- updates: ru.rustore.sdk:appupdate
+
+[global, bind = typed_gml]
+function __rustore_sdk_update_check(callback : func) : unit;
+
+// kind: RuStoreUpdateType (RuStore's numbers: 0 flexible, 1 immediate, 2 silent)
+[global, bind = typed_gml]
+function __rustore_sdk_update_start(kind : int32, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_update_install(kind : int32, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_update_listen(on_event : func) : unit;
+
+// ---- remote config: ru.rustore.sdk:remoteconfig
+
+// options: JSON {account, language, device_id, device_model, os_version, app_version, app_build, environment}
+[global, bind = typed_gml]
+function __rustore_sdk_config_start(app_id : string, options : string, callback : func) : unit;
+
+// keys: a JSON array of strings; data = {"values":[["key","text"],...]} with the keys that exist
+[global, bind = typed_gml]
+function __rustore_sdk_config_fetch(keys : string, callback : func) : unit;
+
+// ---- install referrer: ru.rustore.sdk:installreferrer
+
+[global, bind = typed_gml]
+function __rustore_sdk_referrer(callback : func) : unit;
+
+// ---- push messages: ru.rustore.sdk:pushclient
+
+[global, bind = typed_gml]
+function __rustore_sdk_push_available(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_push_token(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_push_delete_token(callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_push_topic(topic : string, subscribe : bool, callback : func) : unit;
+
+[global, bind = typed_gml]
+function __rustore_sdk_push_listen(on_event : func) : unit;
