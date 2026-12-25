@@ -1,18 +1,19 @@
 #!/bin/bash
 # Builds APKs on the Windows PC: bash tools/android/on_windowspc.sh <output folder> <project folder>...
 # %DROID% there holds jdk17, sdk, gm_user (see build_android.ps1) and the runtime with its "android" part.
+WORK="${GM_WIN_WORK:-C:\\gmwork}"; WORK_FWD="${WORK//\\//}"   # work folder on the Windows PC (C:\gmwork unless GM_WIN_WORK is set)
 cd "$(dirname "$0")/../.." || exit 1
-DROID="${DROID:-C:\\lxt\\rustore\\droid}"
+DROID="${DROID:-$WORK\\rustore\\droid}"
 OUT="$1"; shift; mkdir -p "$OUT"
 for P in "$@"; do
-    N=$(basename "$P"); W="C:\\lxt\\rustore\\apk_$N"
+    N=$(basename "$P"); W="$WORK\\rustore\\apk_$N"
     ssh windowspc "(if exist $W rmdir /s /q $W) & mkdir $W\\p $W\\tools\\android" >/dev/null 2>&1
     tar cf - -C "$P" . | ssh windowspc "cd /d $W\\p && tar xmf -" 2>/dev/null
     tar cf - tools/android | ssh windowspc "cd /d $W && tar xmf -" 2>/dev/null
     echo "== $N"
     ssh windowspc "powershell -NoProfile -ExecutionPolicy Bypass -File $W\\tools\\android\\build_android.ps1 -Config Autotest -Out $W\\out -Project $W\\p -Android $DROID -Runtime $DROID\\runtime-2024.14.4.268" 2>&1 | grep -v '^\*\*' | tail -5
-    scp -q "windowspc:C:/lxt/rustore/apk_$N/out/*.apk" "$OUT/$N.apk"
-    scp -q "windowspc:C:/lxt/rustore/apk_$N/out/*.log" "$OUT/$N.log"
+    scp -q "windowspc:$WORK_FWD/rustore/apk_$N/out/*.apk" "$OUT/$N.apk"
+    scp -q "windowspc:$WORK_FWD/rustore/apk_$N/out/*.log" "$OUT/$N.log"
     tr -d '\0' < "$OUT/$N.log" | grep -iE "went wrong|duplicate class|error:|BUILD |Could not" | tail -12
     ssh windowspc "rmdir /s /q $W" >/dev/null 2>&1
 done

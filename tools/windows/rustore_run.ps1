@@ -1,7 +1,7 @@
 # On the Windows PC, in the desktop session (see rustore_task.ps1): compiles the demo with Igor and runs its self-test.
 # Twice: with the configuration Autotest (the pretend store may run) and with Default (it must refuse). Then it makes the
 # HTML5 export of Autotest (-Web), which remote_run.sh tests.
-param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = 'C:\lxt\rustore\work', [switch]$Web)
+param([string]$Root = (Resolve-Path "$PSScriptRoot\..\..").Path, [string]$Work = "$(if ($env:GM_WIN_WORK) { $env:GM_WIN_WORK } else { 'C:\gmwork' })\rustore\work", [switch]$Web)
 $ErrorActionPreference = 'Continue'
 $proj = "$Root\source\GMRuStore_gml\GMRuStore.yyp"
 $out = "$Work\out"
