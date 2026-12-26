@@ -17,6 +17,19 @@ rustore_pay_purchase("coins_100", function(_r)
 });
 ```
 
+## When to use it
+
+**A good choice for:**
+
+- Android games in the RuStore app store: payments, subscriptions, reviews, updates and push messages.
+- Trying the purchase flow with a pretend store on your computer; a real purchase was never tried by us.
+
+**Better with something else:**
+
+- Games on Google Play or the App Store: RuStore's payments are for its own store, so use GMRevenueCat there.
+- Developers outside Russia without a company: RuStore opens accounts for private persons only if they live in Russia.
+- Before you sign up, check the law in your country: EU sanctions name VK, whose login RuStore uses. This is not legal advice.
+
 ## What it has
 
 | Part | Option (default) | RuStore's SDK | Needs the RuStore app on the phone |
