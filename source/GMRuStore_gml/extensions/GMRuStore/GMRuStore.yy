@@ -12,7 +12,7 @@
   ],
   "androidProps": true,
   "androidsourcedir": "",
-  "author": "Kaguva Games",
+  "author": "Kaguva",
   "classname": "",
   "copyToTargets": 8,
   "description": "Payments, reviews, updates and more for games in the RuStore app store (Android). Not made by RuStore.",

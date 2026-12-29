@@ -103,7 +103,7 @@ Facts from official pages, read on 2026-12-19. This is no legal advice: ask some
 
 ## Support
 
-GMRuStore is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMRuStore is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
